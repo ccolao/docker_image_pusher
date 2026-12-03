@@ -39,6 +39,10 @@ jobs:
         # remove-codeql: 'true'
         build-mount-path: '/var/lib/docker/'
 
+    - name: Disable containerd image store
+      run: |
+        echo '{"features":{"containerd-snapshotter":false}}' | sudo tee /etc/docker/daemon.json
+        
     - name: Restart docker
       run: sudo service docker restart
 
